@@ -57,6 +57,10 @@ chrome.storage.local.get('authpassword', s => {
     s = s.authpassword || 'admin123';
     document.querySelector('#authpassword').value = s;
 });
+chrome.storage.local.get('pinginterval', s => {
+    s = s.pinginterval || '30';
+    document.querySelector('#pinginterval').value = s;
+});
 
 document.querySelector('#save').addEventListener("click", async (e) => {
     document.querySelector('#save').style.display = 'none';
@@ -70,6 +74,7 @@ document.querySelector('#save').addEventListener("click", async (e) => {
     var authserver = document.querySelector('#authserver').value;
     var authusername = document.querySelector('#authusername').value;
     var authpassword = document.querySelector('#authpassword').value;
+    var pinginterval = document.querySelector('#pinginterval').value;
 
     if(socks5switch){
         if(!/.+:\d+/.test(socks5server)){
@@ -85,6 +90,7 @@ document.querySelector('#save').addEventListener("click", async (e) => {
     chrome.storage.local.set({"authserver": authserver});
     chrome.storage.local.set({"authusername": authusername});
     chrome.storage.local.set({"authpassword": authpassword});
+    chrome.storage.local.set({"pinginterval": pinginterval});
     var l = [
 		"10.0.0.0/8",
 		"127.0.0.0/8",
